@@ -12,39 +12,38 @@ Each of these sections are directly correspond to their sql counterparts
 
 # Structure #
 This is the structure of a given query (note that the order of the sections is not important)
-```
-    ISelectionQuery query = new SelectionQuery()
-                                .select(QuerySelection.<expression>)
-                                .from(QueryFrom.<expression>)
-                                .join(QueryJoin.<expression>)
-                                .where(QueryCondition.<expression>)
-                                .groupBy(QueryGroup.<expression>)
-                                .orderBy(QueryOrderBy.<expression>)
-                                .having(QueryGroupCondition.<expression>);
 
-    Collection results = query.toList(databaseConnection);
-```
+	ISelectionQuery query = new SelectionQuery()
+								.select(QuerySelection.<expression>)
+								.from(QueryFrom.<expression>)
+								.join(QueryJoin.<expression>)
+								.where(QueryCondition.<expression>)
+								.groupBy(QueryGroup.<expression>)
+								.orderBy(QueryOrderBy.<expression>)
+								.having(QueryGroupCondition.<expression>);
+
+	Collection results = query.toList(databaseConnection);
+
 
 # Expressions #
 To enable greater flexibility DbGate offers expression builders so that custom expressions can be build. Depending on the section some of the expressions will not be supported.
 
-```
-    //simple between using expression builder
-    <section restriction>Expr.build()
-        .field(Entity.class, "id").between().values(ColumnType.INTEGER,35,55)
+	//simple between using expression builder
+	<section restriction>Expr.build()
+		.field(Entity.class, "id").between().values(ColumnType.INTEGER,35,55)
 
-    //complex condition using expression builder
-   <section restriction>Expr.build()
-        .and
-        (
-            <section restriction>Expr.build()
-                .field(Entity.class, "id").in().values(ColumnType.INTEGER, 35, 55)
-            ,<section restriction>Expr.build()
-                .field(Entity.class, "id").eq().value(ColumnType.INTEGER, 55)
-        )
-        .or()
-        .field(Entity.class, "id").eq().value(ColumnType.INTEGER,45)
-```
+	//complex condition using expression builder
+	<section restriction>Expr.build()
+		.and
+		(
+			<section restriction>Expr.build()
+				.field(Entity.class, "id").in().values(ColumnType.INTEGER, 35, 55)
+			,<section restriction>Expr.build()
+				.field(Entity.class, "id").eq().value(ColumnType.INTEGER, 55)
+		)
+		.or()
+		.field(Entity.class, "id").eq().value(ColumnType.INTEGER,45)
+
 
 ## Supported Expressions ##
   * field -> denotes a field of an entity
@@ -69,13 +68,13 @@ To enable greater flexibility DbGate offers expression builders so that custom e
   * or -> same as and operation
 
 All the expression types cannot be combined as desired, it has to form a logical expression in order to achieve a valid output
-```
+
     .field(Entity.class, "id").sum().ge.value(ColumnType.INTEGER, 55)
-```
+
 is a valid expression while
-```
+
     .field(Entity.class, "id").sum().ge.field(Entity.class, "id2")
-```
+
 is not
 
 

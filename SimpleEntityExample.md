@@ -1,11 +1,11 @@
-# Simple Example #
-Example is created using derby as the database engine. This demonstrates
+#Simple Example
+Example is created using derby as the database engine. This demonstrates 
 basic features like persisting, retrieval, change tracking
 
-# Details #
-### Create the entity ###
-```
+#Details
+###Create the entity
 
+    
 @TableInfo(tableName = "simple_entity")
 public class SimpleEntity  extends DefaultEntity
 {
@@ -38,11 +38,10 @@ public class SimpleEntity  extends DefaultEntity
         this.name = name;
     }
 }
-```
 
-### Base class for examples ###
-```
+###Base class for examples
 
+    
 public class ExampleBase
 {
     protected ITransactionFactory factory;
@@ -90,9 +89,10 @@ public class ExampleBase
         factory = null;
     }
 }
-```
 
-### Class to do the operation ###
+###Class to do the operation
+
+    
 public class SimpleExample extends ExampleBase
 {
     private int id = 43;
@@ -206,4 +206,4 @@ public class SimpleExample extends ExampleBase
         simpleExample.destroyConnector();
     }
 }
-}}}￿```
+￿

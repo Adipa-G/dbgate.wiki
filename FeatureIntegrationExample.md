@@ -1,11 +1,11 @@
-# Introduction #
+#Introduction =
 
 This demonstrates no of features working together, with reverse relationships and non-identifying relationships.
 
-# Details #
-### Item class ###
-```
+#Details
+###Item class
 
+    
 @TableInfo(tableName = "product_item")
 public abstract class Item extends DefaultEntity
 {
@@ -38,11 +38,10 @@ public abstract class Item extends DefaultEntity
         this.name = name;
     }
 }
-```
 
-### Product Class ###
-```
+###Product Class
 
+    
 @TableInfo(tableName = "product_product")
 public class Product extends Item
 {
@@ -71,11 +70,10 @@ public class Product extends Item
         this.bulkUnitPrice = bulkUnitPrice;
     }
 }
-```
 
-### Service Class ###
-```
+###Service Class
 
+    
 @TableInfo(tableName = "product_service")
 public class Service extends Item
 {
@@ -92,11 +90,10 @@ public class Service extends Item
         this.hourlyRate = hourlyRate;
     }
 }
-```
 
-### Transaction Class ###
-```
+###Transaction Class
 
+    
 @TableInfo(tableName = "order_transaction")
 public class Transaction extends DefaultEntity
 {
@@ -146,11 +143,10 @@ public class Transaction extends DefaultEntity
         this.itemTransactions = itemTransactions;
     }
 }
-```
 
-### ItemTransaction Class ###
-```
+###ItemTransaction Class
 
+    
 @TableInfo(tableName = "order_item_transaction")
 public class ItemTransaction  extends DefaultEntity
 {
@@ -259,11 +255,10 @@ public class ItemTransaction  extends DefaultEntity
         this.itemTransactionCharges = itemTransactionCharges;
     }
 }
-```
 
-### ItemTransactionCharge Class ###
-```
+###ItemTransactionCharge Class
 
+    
 @TableInfo(tableName = "order_item_transaction_charge")
 public class ItemTransactionCharge  extends DefaultEntity
 {
@@ -357,11 +352,11 @@ public class ItemTransactionCharge  extends DefaultEntity
         this.itemTransaction = itemTransaction;
     }
 }
-```
 
-### Testing Class ###
-get the source for ExampleBase from http://code.google.com/p/dbgate/wiki/SimpleEntityExample
+###Testing Class
+get the source for ExampleBase from https://github.com/Adipa-G/dbgate/wiki/SimpleEntityExample
 
+    
 public class ComplexExample extends ExampleBase
 {
     private static int productId = 321;
@@ -496,5 +491,4 @@ public class ComplexExample extends ExampleBase
         }
         complexExample.destroyConnector();
     }
-}
-}}}￿```
+}￿

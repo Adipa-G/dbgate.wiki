@@ -1,11 +1,11 @@
-# Introduction #
+#Introduction
 
 This demonstrates one to many relationship capability of the library using 2 types of different child objects.
 
-# Details #
-### Parent class ###
-```
+#Details
+###Parent class
 
+    
 @TableInfo(tableName = "parent_entity")
 public class One2ManyParentEntity extends DefaultEntity
 {
@@ -63,22 +63,20 @@ public class One2ManyParentEntity extends DefaultEntity
         this.childEntities = childEntities;
     }
 }
-```
 
-### Child Base Class ###
-```
+###Child Base Class
 
+    
 public abstract class One2ManyChildEntity extends DefaultEntity
 {
     public abstract String getName();
 
     public abstract void setName(String name);
 }
-```
 
-### Child Sub Class 1 ###
-```
+###Child Sub Class 1
 
+    
 @TableInfo(tableName = "child_entity_a")
 public class One2ManyChildEntityA extends One2ManyChildEntity
 {
@@ -120,11 +118,10 @@ public class One2ManyChildEntityA extends One2ManyChildEntity
         this.name = name;
     }
 }
-```
 
-### Child Sub Class 2 ###
-```
+###Child Sub Class 2
 
+    
 @TableInfo(tableName = "child_entity_b")
 public class One2ManyChildEntityB extends One2ManyChildEntity
 {
@@ -166,11 +163,11 @@ public class One2ManyChildEntityB extends One2ManyChildEntity
         this.name = name;
     }
 }
-```
 
-### Testing Class ###
-get the source for ExampleBase from http://code.google.com/p/dbgate/wiki/SimpleEntityExample
+###Testing Class
+get the source for ExampleBase from https://github.com/Adipa-G/dbgate/wiki/SimpleEntityExample
 
+    
 public class One2ManyExample extends ExampleBase
 {
     private static int id = 43;
@@ -275,4 +272,4 @@ public class One2ManyExample extends ExampleBase
         one2ManyExample.destroyConnector();
     }
 }
-}}}￿```
+￿

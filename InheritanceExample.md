@@ -1,11 +1,11 @@
-# Introduction #
+#Introduction
 
 This demonstrates inheritance capability of the library using 3 level inheritance structure.
 
-# Details #
-### Top class ###
-```
+#Details
+###Top class
 
+    
 @TableInfo(tableName = "top_entity")
 public class TopEntity extends DefaultEntity
 {
@@ -38,11 +38,10 @@ public class TopEntity extends DefaultEntity
         this.superName = superName;
     }
 }
-```
 
-### Middle Class ###
-```
+###Middle Class
 
+    
 @TableInfo(tableName = "middle_entity")
 public class MiddleEntity extends TopEntity
 {
@@ -63,11 +62,10 @@ public class MiddleEntity extends TopEntity
         this.middleName = middleName;
     }
 }
-```
 
-### Bottom Class ###
-```
+###Bottom Class
 
+    
 @TableInfo(tableName = "bottom_entity")
 public class BottomEntity extends MiddleEntity
 {
@@ -88,11 +86,11 @@ public class BottomEntity extends MiddleEntity
         this.subName = subName;
     }
 }
-```
 
-### Testing Class ###
-get the source for ExampleBase from http://code.google.com/p/dbgate/wiki/SimpleEntityExample
+###Testing Class
+get the source for ExampleBase from https://github.com/Adipa-G/dbgate/wiki/SimpleEntityExample
 
+    
 public class InheritanceExample extends ExampleBase
 {
     private int id = 43;
@@ -188,4 +186,4 @@ public class InheritanceExample extends ExampleBase
         inheritanceExample.destroyConnector();
     }
 }
-}}}￿```
+￿
