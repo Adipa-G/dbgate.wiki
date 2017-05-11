@@ -1,9 +1,9 @@
-#Introduction
+# Introduction
 
 This demonstrates no of features working together, with reverse relationships and non-identifying relationships.
 
-#Details
-###Item class
+# Details
+### Item class
 
     
 	@TableInfo(tableName = "product_item")
@@ -39,7 +39,7 @@ This demonstrates no of features working together, with reverse relationships an
 	    }
 	}
 
-###Product Class
+### Product Class
 
     
 	@TableInfo(tableName = "product_product")
@@ -71,7 +71,7 @@ This demonstrates no of features working together, with reverse relationships an
 	    }
 	}
 
-###Service Class
+### Service Class
 
     
 	@TableInfo(tableName = "product_service")
@@ -91,7 +91,7 @@ This demonstrates no of features working together, with reverse relationships an
 	    }
 	}
 
-###Transaction Class
+### Transaction Class
 
     
 	@TableInfo(tableName = "order_transaction")
@@ -144,7 +144,7 @@ This demonstrates no of features working together, with reverse relationships an
 	    }
 	}
 
-###ItemTransaction Class
+### ItemTransaction Class
 
     
 	@TableInfo(tableName = "order_item_transaction")
@@ -256,7 +256,7 @@ This demonstrates no of features working together, with reverse relationships an
 	    }
 	}
 
-###ItemTransactionCharge Class
+### ItemTransactionCharge Class
 
     
 	@TableInfo(tableName = "order_item_transaction_charge")
@@ -353,7 +353,7 @@ This demonstrates no of features working together, with reverse relationships an
 	    }
 	}
 
-###Testing Class
+### Testing Class
 get the source for ExampleBase from https://github.com/Adipa-G/dbgate/wiki/SimpleEntityExample
 
     

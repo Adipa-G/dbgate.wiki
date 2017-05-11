@@ -4,7 +4,7 @@ There are three distinctive methods to map the object model with database.
 * Using a abstract superclass and override methods
 * Manual registration
 
-#1.Use annotations
+# 1.Use annotations
 This is the most preferred/easiest way to define the relationships
 
 	@TableInfo(tableName = "a") //1
@@ -49,19 +49,19 @@ This is the most preferred/easiest way to define the relationships
 	}
 
 
->###1. @TableInfo
+>### 1. @TableInfo
 
 This one defines the relationship with table to the entity class
-####properties
+#### properties
 * tableName -> name of the table this class is related with
 * updateStrategy -> sets if all columns or only changed columns would be updated
 * verifyOnWriteStrategy -> sets if it needs to verify current values in db in order to fail if another transaction changed the values already
 * dirtyCheckStrategy -> determines if it automatically find dirty fields or to use manual mode (change the status field of entity manually)
 
->###2. @ColumnInfo
+>### 2. @ColumnInfo
 
 Links a property of a class with the database table column
-####properties
+#### properties
 * columnType -> defines data type of the column
 * columnName -> name of the column if not defined the column name will be auto calculated as camel case underscore of the field name (column name of field 'bankAccount' will be 'bank\_account')
 * key -> define if the column is a key (default is false)
@@ -71,16 +71,16 @@ size -> describes the length of the column (default length is 20).
 * readFromSequence -> this is used for key columns so that if the key value is automatically generated using a sequence (default false);
 * sequenceGeneratorClassName -> defines the name of the sequence generator class (implementation of ISequenceGenerator)
 
->###3. @ForeignKeyInfoList
+>### 3. @ForeignKeyInfoList
 
 Defines a list of foreign keys to a single field.
-####properties
+#### properties
 * infoList -> list of foreign keys
 
->###4. @ForeignKeyInfo
+>### 4. @ForeignKeyInfo
 
 Defines a relationship between two tables
-####properties
+#### properties
 * name -> name of the foreign key
 * fieldMappings -> which fields of the entities are related (this use list of `ForeignKeyFieldMapping`, where each defines relationship between two fields of two classes, fromField -> defines the related field of the parent entity, toField -> defines the related field of child entity )
 * updateRule -> this is used to generate database metadata, and used this as the update rule when key of the parent changed (default value is `ReferentialRuleType.RESTRICT`)
@@ -90,7 +90,7 @@ Defines a relationship between two tables
 * nonIdentifyingRelation -> has to set to true if the relationship is not parent to child or vise versa. (default value is false)
 * lazy -> defines if this is allowed to load lazily
 
-#2.Using a abstract superclass and override methods 
+# 2.Using a abstract superclass and override methods 
 
 	public class A extends AbstractManagedEntity
 	{
@@ -172,21 +172,21 @@ Defines a relationship between two tables
 		}
 	}
 
->###1. public Map<Class,String> getTableNames()
+>### 1. public Map<Class,String> getTableNames()
 
 this method returns map of the class with table names (it uses a map when it comes to inheritance it has to contain many entity class to table mapping pairs)
 
->###2. `public Map<Class,Collection<IField>> getFieldInfo()
+>### 2. `public Map<Class,Collection<IField>> getFieldInfo()
 
 this method returns list of fields (columns/relationships) as a map against the class it's mapped (uses a map for the same reason it used a map for table names)
 
->###3. `DefaultColumn` or any implementation of `IColumn`
+>### 3. `DefaultColumn` or any implementation of `IColumn`
 same as `@ColumnInfo`, and the parameters are the same
 
->###4. `DefaultRelation` or any implementation of `IRelation`
+>### 4. `DefaultRelation` or any implementation of `IRelation`
 same as `@ForeignKeyInfo`, and the parameters are the same
 
-#3. Manual registration
+# 3. Manual registration
 
 	public class A implements IEntity
 	{

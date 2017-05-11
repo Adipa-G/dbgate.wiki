@@ -1,9 +1,9 @@
-#Introduction
+# Introduction
 
 This demonstrates inheritance capability of the library using 3 level inheritance structure.
 
-#Details
-###Top class
+# Details
+### Top class
 
     
 	@TableInfo(tableName = "top_entity")
@@ -39,7 +39,7 @@ This demonstrates inheritance capability of the library using 3 level inheritanc
 	    }
 	}
 
-###Middle Class
+### Middle Class
 
     
 	@TableInfo(tableName = "middle_entity")
@@ -63,7 +63,7 @@ This demonstrates inheritance capability of the library using 3 level inheritanc
 	    }
 	}
 
-###Bottom Class
+### Bottom Class
 
     
 	@TableInfo(tableName = "bottom_entity")
@@ -87,7 +87,7 @@ This demonstrates inheritance capability of the library using 3 level inheritanc
 	    }
 	}
 
-###Testing Class
+### Testing Class
 get the source for ExampleBase from https://github.com/Adipa-G/dbgate/wiki/SimpleEntityExample
 
     

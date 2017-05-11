@@ -1,9 +1,9 @@
-#Simple Example
+# Simple Example
 Example is created using derby as the database engine. This demonstrates 
 basic features like persisting, retrieval, change tracking
 
-#Details
-###Create the entity
+# Details
+### Create the entity
 
     
 	@TableInfo(tableName = "simple_entity")
@@ -39,7 +39,7 @@ basic features like persisting, retrieval, change tracking
 	    }
 	}
 
-###Base class for examples
+### Base class for examples
 
     
 	public class ExampleBase
@@ -90,7 +90,7 @@ basic features like persisting, retrieval, change tracking
 	    }
 	}
 
-###Class to do the operation
+### Class to do the operation
 
     
 	public class SimpleExample extends ExampleBase

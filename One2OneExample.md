@@ -1,9 +1,9 @@
-#Introduction
+# Introduction
 
 This demonstrates one to one relationship capability of the library using 2 types of different child objects.
 
-#Details
-###Parent class
+# Details
+### Parent class
 
     
 	@TableInfo(tableName = "parent_entity")
@@ -63,7 +63,7 @@ This demonstrates one to one relationship capability of the library using 2 type
 	    }
 	}
 
-###Child Base Class
+### Child Base Class
 
     
 	public abstract class One2OneChildEntity extends DefaultEntity
@@ -73,7 +73,7 @@ This demonstrates one to one relationship capability of the library using 2 type
 	    public abstract void setName(String name);
 	}
 
-###Child Sub Class 1
+### Child Sub Class 1
 
     
 	public class One2OneChildEntityA extends One2OneChildEntity
@@ -105,7 +105,7 @@ This demonstrates one to one relationship capability of the library using 2 type
 	    }
 	}
 
-###Child Sub Class 2
+### Child Sub Class 2
 
     
 	public class One2OneChildEntityB extends One2OneChildEntity
@@ -137,7 +137,7 @@ This demonstrates one to one relationship capability of the library using 2 type
 	    }
 	}
 
-###Testing Class
+### Testing Class
 get the source for ExampleBase from https://github.com/Adipa-G/dbgate/wiki/SimpleEntityExample
 
     
