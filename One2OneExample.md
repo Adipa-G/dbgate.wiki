@@ -14,17 +14,16 @@ This demonstrates one to one relationship capability of the library using 2 type
 	    @ColumnInfo(columnType = ColumnType.VARCHAR)
 	    private String name;
 	    @ForeignKeyInfoList(infoList = {
-	        @ForeignKeyInfo(name = "parent2childA"
+	        @ForeignKeyInfo(name = "parent2child_a"
 	                    ,relatedObjectType = One2OneChildEntityA.class
 	                    ,updateRule = ReferentialRuleType.RESTRICT
 	                    ,deleteRule = ReferentialRuleType.CASCADE
-	                    ,fieldMappings =  {@ForeignKeyFieldMapping(fromField = "id",toField = "parentId")})
-	        ,
-	        @ForeignKeyInfo(name = "parent2childB"
-	                    ,relatedObjectType = One2OneChildEntityB.class
-	                    ,updateRule = ReferentialRuleType.RESTRICT
-	                    ,deleteRule = ReferentialRuleType.CASCADE
-	                    ,fieldMappings =  {@ForeignKeyFieldMapping(fromField = "id",toField = "parentId")})
+	                    ,fieldMappings =  {@ForeignKeyFieldMapping(fromField = "id",toField = "parentId")}),
+	        @ForeignKeyInfo(name = "parent2child_b"
+	                ,relatedObjectType = One2OneChildEntityB.class
+	                ,updateRule = ReferentialRuleType.RESTRICT
+	                ,deleteRule = ReferentialRuleType.CASCADE
+	                ,fieldMappings =  {@ForeignKeyFieldMapping(fromField = "id",toField = "parentId")})
 	    })
 	    private One2OneChildEntity childEntity;
 	
@@ -76,13 +75,14 @@ This demonstrates one to one relationship capability of the library using 2 type
 ### Child Sub Class 1
 
     
+	@TableInfo(tableName = "child_entity_a")
 	public class One2OneChildEntityA extends One2OneChildEntity
 	{
 	    @ColumnInfo(columnType = ColumnType.INTEGER,key = true)
 	    private int parentId;
+	
 	    @ColumnInfo(columnType = ColumnType.VARCHAR)
 	    private String name;
-	
 	
 	    public int getParentId()
 	    {
@@ -108,13 +108,14 @@ This demonstrates one to one relationship capability of the library using 2 type
 ### Child Sub Class 2
 
     
+	@TableInfo(tableName = "child_entity_b")
 	public class One2OneChildEntityB extends One2OneChildEntity
 	{
 	    @ColumnInfo(columnType = ColumnType.INTEGER,key = true)
 	    private int parentId;
+	
 	    @ColumnInfo(columnType = ColumnType.VARCHAR)
 	    private String name;
-	
 	
 	    public int getParentId()
 	    {
