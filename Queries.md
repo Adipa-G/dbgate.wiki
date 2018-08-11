@@ -81,7 +81,7 @@ is not
 # `selection` #
 Following options are available
   * rawSql -> use a sql to do the selection
-  * type -> directly fetch an entity
+  * entityType -> directly fetch an entity
   * query -> uses a sub query to fetch data
   * expression -> use a expression built using SelectExpr
   * field -> same as the expression builder field
@@ -91,13 +91,13 @@ Following options are available
 
 ## `from` ##
   * rawSql -> use a sql to select from
-  * type -> use an entity type, so that from is the table associated with the entity type
+  * entityType -> use an entity type, so that from is the table associated with the entity type
   * query -> use a query, to select from
   * queryUnion -> use a union of queries, to select from
 
 ## `join` ##
   * rawSql -> use a sql to join tables
-  * type -> join with another entity type, there are many options available, if two entities has a relationship it would fetch the join condition automatically and there is option to manually specify conditions if required
+  * entityType -> join with another entity type, there are many options available, if two entities has a relationship it would fetch the join condition automatically and there is option to manually specify conditions if required
 
 ## `where` ##
   * rawSql -> use a sql to specify the limiting conditions
